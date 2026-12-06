@@ -1,0 +1,26 @@
+{
+  "name": "ifm-pi",
+  "version": "0.1.0",
+  "description": "pi extension for IFM (Institute of Foundation Models)",
+  "license": "Apache-2.0",
+  "author": "Joel Jucá (https://joeljuca.com) <joel@joeljuca.com>",
+  "homepage": "https://github.com/joeljuca/ifm-pi",
+  "repository": "https://github.com/joeljuca/ifm-pi",
+  "bugs": "https://github.com/joeljuca/ifm-pi/issues",
+  "files": [
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "keywords": [
+    "pi",
+    "pi-package",
+    "pi-extension",
+    "ifm-ai"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

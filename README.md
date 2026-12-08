@@ -62,6 +62,17 @@ Here's what the extension will do:
   published.
 - **Transcription-only models are skipped.** `IFM/Jais-ASR` only serves
   `/v1/audio/transcriptions`, so it never appears as a chat model.
+- **Chat Completions only — no Responses API.** IFM also exposes
+  `POST /v1/responses`, but it is stateless: the server keeps no
+  conversation state (`store` is unsupported and `previous_response_id`
+  returns 404), so every request must resend the full history — and
+  preserving context across requests, the core of agentic apps, falls
+  entirely on the client. Chat Completions keeps that context in the
+  message history with `reasoning_content` replay, which pi handles
+  natively. On top of that, `/v1/responses` currently serves only K2
+  Horizon (Jais 3 advertises `/v1/chat/completions` alone) and IFM's own
+  Pi guide prescribes Chat Completions. Worth revisiting if IFM expands
+  Responses API support.
 
 ### Configuration
 

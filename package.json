@@ -2,6 +2,7 @@
   "name": "ifm-pi",
   "version": "0.1.0",
   "description": "pi extension for IFM (Institute of Foundation Models)",
+  "type": "module",
   "license": "Apache-2.0",
   "author": "Joel Jucá (https://joeljuca.com) <joel@joeljuca.com>",
   "homepage": "https://github.com/joeljuca/ifm-pi",
@@ -20,10 +21,39 @@
     "pi-extension",
     "ifm-ai"
   ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "prettier:check": "prettier -c ./**/*.md ./**/*.ts",
+    "prettier:fix": "prettier -w ./**/*.md ./**/*.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
   },
   "dependencies": {
-    "@fission-ai/openspec": "^2.3.0"
+    "@fission-ai/openspec": "^2.3.0",
+    "debug": "^4"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "latest",
+    "@types/debug": "^4.1.13",
+    "@types/node": "^26.6.6",
+    "prettier": "^3.9.6",
+    "typescript": "5.9.3",
+    "vitest": "^5.0.0"
   }
 }
